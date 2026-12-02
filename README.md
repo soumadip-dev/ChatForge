@@ -1,4 +1,4 @@
-<h1 align="center">ChatForge 🤖</h1>
+# ChatForge 🤖
 
 <p align="center">
   An AI-powered conversational platform built with TypeScript and Express, featuring Google Gemini, LangChain, PostgreSQL, Redis, authentication, chat history, rate limiting, and automatic conversation summarization.
@@ -22,6 +22,7 @@
 - **📝 Chat Summarization** — Automatically summarizes conversations to maintain useful context.
 - **🚦 Rate Limiting** — Separate rate limiting for authenticated and unauthenticated requests.
 - **✅ Validation & Security** — Zod validation, Helmet, CORS, and structured logging.
+- **📚 API Documentation** — Interactive API documentation using Swagger UI.
 
 ---
 
@@ -52,10 +53,42 @@
 - Helmet
 - CORS
 
+### API Documentation
+
+- Swagger UI
+- swagger-jsdoc
+- swagger-ui-express
+
 ### Other
 
 - Pino
 - dotenv
+
+---
+
+# 📚 API Documentation
+
+ChatForge provides interactive API documentation using Swagger UI.
+
+After starting the development server, visit:
+
+```text
+http://localhost:8080/docs
+```
+
+The OpenAPI specification is also available at:
+
+```text
+http://localhost:8080/openapi.json
+```
+
+### Features
+
+- Explore available API endpoints.
+- View request parameters and JSON request bodies.
+- Check response status codes and descriptions.
+- Test API endpoints directly from Swagger UI.
+- Authenticate using HTTP-only JWT cookies.
 
 ---
 
@@ -133,7 +166,7 @@ This allows **10,000 tokens per 5-hour window**.
      | content                       |
      | tokens                        |
      | prompt_tokens                 |
-     | completion_tokens              |
+     | completion_tokens             |
      | total_tokens                  |
      | created_at                    |
      | updated_at                    |
@@ -165,8 +198,6 @@ User (1)
     └──────────< Chats (N)
 ```
 
----
-
 ## 2. One Chat → Many Messages
 
 Every chat contains multiple messages exchanged between the user and the AI.
@@ -189,8 +220,6 @@ Chat (1)
     │
     └──────────< Messages (N)
 ```
-
----
 
 ## 3. One User → Many Messages
 
@@ -292,6 +321,18 @@ bun run migrate
 
 ```bash
 bun run dev
+```
+
+The API will be available at:
+
+```text
+http://localhost:8080
+```
+
+**Swagger API Documentation:**
+
+```text
+http://localhost:8080/api-docs
 ```
 
 ---

@@ -5,7 +5,16 @@ import { logger } from '../lib/logger.lib';
 
 //* Function that creates and returns a configured CORS middleware instance
 export const configCors = () => {
-  const allowedOrigins = env.CORS_ORIGINS;
+  const allowedOrigins =
+    env.NODE_ENV === 'production'
+      ? env.CORS_ORIGINS
+      : Array.from(
+          new Set([
+            ...env.CORS_ORIGINS,
+            `http://localhost:${env.PORT}`,
+            `http://127.0.0.1:${env.PORT}`,
+          ])
+        );
 
   const options: CorsOptions = {
     origin: (
